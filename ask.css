@@ -1,0 +1,79 @@
+/* "Ask Sid", in liquid glass. --g and --i are set by ask.js to match the section underneath, so the glass picks up its tint.
+   The bent rim comes from ask.js (Chrome and Edge); everything here stands on its own without it. */
+.ask{--g:#F4B6C2;--i:#4B0C22;--kb:0px;--vh:100vh;--out:cubic-bezier(.23,1,.32,1);position:fixed;z-index:8;right:clamp(14px,2vw,30px);bottom:calc(clamp(14px,2vw,26px) + env(safe-area-inset-bottom) + var(--kb));font:500 16px/1.45 "Schibsted Grotesk",system-ui,sans-serif;color:var(--i);pointer-events:none}
+.ask button{font:inherit;font-weight:600;color:inherit;background:none;border:0;cursor:pointer}
+.ask p{max-width:none;margin:0}
+.ask :focus-visible{outline:2.5px solid var(--i);outline-offset:2px}
+
+/* the material */
+.ask-btn,.ask-panel{
+  -webkit-backdrop-filter:blur(var(--frost)) saturate(1.5);backdrop-filter:blur(var(--frost)) saturate(1.5);
+  box-shadow:inset 1.5px 1.5px 1px -.5px rgb(255 255 255/.85),inset -1.5px -1.5px 1px -.5px rgb(255 255 255/.55),inset 0 0 0 1px rgb(255 255 255/.2),inset 0 6px 16px rgb(255 255 255/.22),inset 0 -8px 18px rgb(255 255 255/.1),0 1px 3px rgb(0 0 0/.16),0 14px 38px rgb(0 0 0/.2)}
+.ask-btn::before,.ask-panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;background:radial-gradient(circle var(--spot) at var(--mx,50%) var(--my,0px),rgb(255 255 255/.42),transparent)}
+
+.ask .ask-btn{--frost:5px;--spot:64px;position:relative;pointer-events:auto;display:flex;align-items:center;gap:9px;height:56px;padding:0 24px 0 17px;margin-left:auto;border-radius:28px;background:color-mix(in srgb,var(--g) 56%,transparent);transition:transform .22s var(--out),background-color .25s ease,color .25s ease}
+.ask .ask-btn:active{transform:scale(.96)}
+.ask-btn>span{position:relative}
+.ask-mark{width:26px;height:26px}
+.ask-mark i{position:absolute;left:11px;top:11px;width:4px;height:4px;border-radius:50%;background:currentColor;transition:transform .32s var(--out)}
+.ask-mark i:nth-child(3n){transition-delay:25ms}.ask-mark i:nth-child(3n+1){transition-delay:50ms}
+
+.ask-panel{--frost:16px;--spot:190px;position:absolute;right:0;bottom:70px;width:392px;height:min(580px,calc(var(--vh) - 120px));display:flex;flex-direction:column;border-radius:32px;overflow:clip;background:color-mix(in srgb,var(--g) 72%,transparent);transform-origin:calc(100% - 60px) 100%;transform:translateY(12px) scale(.94);opacity:0;visibility:hidden;transition:transform .16s var(--out),opacity .14s ease,visibility 0s .16s,background-color .25s ease,color .25s ease}
+.open .ask-panel{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .3s var(--out),opacity .18s ease,visibility 0s,background-color .25s ease,color .25s ease}
+.ask-panel>*{position:relative}
+.ask-panel:focus{outline:none}
+.ask-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 10px}
+.ask-head b{font:850 27px/1 "Anybody","Arial Black",sans-serif;letter-spacing:-.02em}
+.ask .ask-shut{display:none;padding:9px 16px;border-radius:20px;background:rgb(255 255 255/.2);box-shadow:inset 0 0 0 1px rgb(255 255 255/.4)}
+.ask-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 22px 14px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--i) 45%,transparent) transparent}
+.ask-msg{max-width:96%;overflow-wrap:anywhere;animation:ask-in .24s var(--out)}
+.ask-msg p+p{margin-top:.5em}
+.ask-msg.me{align-self:flex-end;max-width:84%;background:var(--i);color:var(--g);padding:8px 15px;border-radius:20px 20px 6px;transition:background-color .25s ease,color .25s ease}
+.ask-links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:2px;font-weight:650}
+.ask-links a{color:inherit;padding:7px 0;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:2px}
+.ask-wait{display:flex;gap:5px;padding:9px 0}
+.ask-wait i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:ask-hop .7s ease-in-out infinite alternate}
+.ask-wait i:nth-child(2){animation-delay:.14s}.ask-wait i:nth-child(3){animation-delay:.28s}
+.ask-chips{display:flex;flex-wrap:wrap;gap:7px;padding:4px 18px 12px}
+.ask-chips button{font-size:14.5px;line-height:1.25;padding:9px 14px;border-radius:19px;text-align:left;background:color-mix(in srgb,var(--g) 40%,transparent);box-shadow:inset 1px 1px 1px -.5px rgb(255 255 255/.8),inset 0 0 0 1px rgb(255 255 255/.32),0 2px 7px rgb(0 0 0/.08);transition:background-color .15s ease,color .15s ease,transform .14s var(--out)}
+.ask-chips button:active,.ask .ask-send:active{transform:scale(.96)}
+.ask-form{display:flex;align-items:center;margin:0 12px 12px;padding:5px;border-radius:27px;background:color-mix(in srgb,var(--g) 55%,transparent);box-shadow:inset 0 2px 6px rgb(0 0 0/.13),inset 0 0 0 1px rgb(255 255 255/.3)}
+.ask-form input{flex:1;min-width:0;font:inherit;color:inherit;background:none;border:0;padding:9px 12px 9px 16px}
+.ask-form input:focus-visible{outline:none}
+.ask-form:focus-within{box-shadow:inset 0 2px 6px rgb(0 0 0/.1),inset 0 0 0 2px var(--i)}
+.ask-form input::placeholder{color:inherit;opacity:.8}
+.ask .ask-send{height:42px;padding:0 20px;border-radius:21px;background:var(--i);color:var(--g);transition:background-color .25s ease,color .25s ease,transform .14s var(--out)}
+.ask ::selection{background:var(--i);color:var(--g)}
+.sr-ask{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes ask-in{from{opacity:0;transform:translateY(8px)}}
+@keyframes ask-hop{to{transform:translateY(-6px)}}
+@keyframes ask-fade{to{opacity:.3}}
+@media (hover:hover) and (pointer:fine){
+  .ask .ask-btn:hover{transform:scale(1.04)}.ask .ask-btn:hover:active{transform:scale(.97)}
+  .ask-btn:hover::before,.ask-panel:hover::before{opacity:1}
+  .ask-chips button:hover{background:var(--i);color:var(--g)}
+}
+
+/* leave room for the button under the portfolio's text */
+@media (min-width:821px){.pin.band{padding-bottom:100px}}
+@media (max-width:820px){
+  .hero-a,.hero-b{bottom:82px}
+  .hero h1{height:calc(100% - 64px - 210px)}
+  .hero .stage{inset:64px 0 212px}
+  .pin:not(.sky){padding-bottom:84px}
+}
+@media (max-width:560px){
+  .ask{left:0;right:0;padding:0 14px}
+  .ask.open{padding:0 8px;bottom:calc(8px + var(--kb))}
+  .open .ask-btn{display:none}
+  .ask .ask-shut{display:block}
+  .ask-panel{left:8px;right:8px;width:auto;bottom:0;height:min(600px,calc(var(--vh)*.84))}
+}
+@media (prefers-reduced-transparency:reduce){.ask .ask-btn,.ask-panel{background:var(--g);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){
+  .ask-panel,.open .ask-panel,.ask .ask-btn:hover{transform:none}
+  .ask-mark i{transition:none}
+  .ask-msg{animation:none}
+  .ask-wait i{animation-name:ask-fade}
+}
+@media print{.ask{display:none}}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siddhant Dhaka, Forward Deployed Engineer</title>
+<meta name="description" content="Siddhant Dhaka builds data, AI and automation systems next to the people who use them.">
+<meta name="theme-color" content="#F4B6C2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4B6C2'/%3E%3Cg fill='%234B0C22'%3E%3Ccircle cx='10' cy='10' r='4'/%3E%3Ccircle cx='22' cy='10' r='4'/%3E%3Ccircle cx='10' cy='22' r='4'/%3E%3C/g%3E%3Ccircle cx='22' cy='22' r='4' fill='%23D4290F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Schibsted+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  // 'live' hands the backgrounds to the canvas. If a script fails, give them back so the page still reads.
+  document.documentElement.classList.add('live');
+  addEventListener('error', e => { if (e.message || (e.target && e.target.tagName === 'SCRIPT')) document.documentElement.classList.remove('live'); }, true);
+</script>
+<link rel="stylesheet" href="ask.css">
+</head>
+<body>
+<canvas id="ground" aria-hidden="true"></canvas>
+<canvas id="dots" aria-hidden="true"></canvas>
+
+<a class="skip" href="#work">Skip to work</a>
+<header class="nav">
+  <a href="#top" class="nav-me">Siddhant Dhaka</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a><a href="#tools">Tools</a><a href="#record">Record</a><a href="resume.html">Résumé</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="scene hero" data-scene="face">
+    <h1><span class="sr">Siddhant Dhaka</span>
+      <span class="name" data-name="SIDDHANT" aria-hidden="true"></span>
+      <span class="name" data-name="DHAKA" aria-hidden="true"></span>
+    </h1>
+    <div class="stage"></div>
+    <p class="hero-a">I build data, AI and automation systems, sitting next to the people who’ll use them.</p>
+    <p class="hero-b">Forward deployed engineer.<br>This is me in 7,000 dots. <span class="fine">Go on, poke one.</span></p>
+  </section>
+
+  <section class="scene mess long" data-scene="mess">
+    <div class="pin split">
+      <div class="copy">
+        <h2>Every job starts as a&nbsp;mess.</h2>
+        <h2 class="second" data-at=".45">I stay until it runs.</h2>
+        <p>The real problem is rarely in the brief. It’s in the spreadsheet, the phone queue, the warehouse. So that’s where I go. The dots work the same way: one crew, sent somewhere new each time you scroll.</p>
+      </div>
+      <div class="stage"></div>
+    </div>
+  </section>
+
+  <section id="work" class="scene parcel long" data-scene="parcel">
+    <div class="pin split flip">
+      <div class="stage"></div>
+      <div class="copy">
+        <h2>One order, split so it ships</h2>
+        <p>At BabaClick I built the fulfillment tool from scratch on the ShipStation API. It looks at what can be sourced and what can be delivered, then splits each customer order to match.</p>
+        <p>I also built the pricing, profit and sourcing dashboards. They flagged products whose price moved more than £2 in a day, so buyers knew where to look.</p>
+        <dl><div><dt>Where</dt><dd>BabaClick, Technical Data &amp; AI Intern</dd></div><div><dt>When</dt><dd>June to August 2026</dd></div><div><dt>With</dt><dd>ShipStation API, Cursor, Claude Code</dd></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene voice long" data-scene="voice">
+    <div class="pin band">
+      <h2>A phone line that talks back</h2>
+      <div class="stage"></div>
+      <div class="cols">
+        <p>At Vodafone Intelligent Solutions I built a conversational IVR agent. Callers speak, a language model works out what they need, and a synthetic voice answers.</p>
+        <p>The other half of the job was data: cleaning and charting real-world datasets in Python, Pandas and Excel.</p>
+        <dl><div><dt>Where</dt><dd>VOIS, Data Analyst Intern</dd></div><div><dt>When</dt><dd>September to October 2025</dd></div><div><dt>With</dt><dd>Inya AI, LLM orchestration, TTS</dd></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene film longer" data-scene="film">
+    <div class="pin split">
+      <div class="copy">
+        <h2>Script in, documentary out</h2>
+        <p>A pipeline that writes a script, generates the scenes, records the narration and renders a finished 9:16 video. Nobody touches it in between.</p>
+        <p>The hard part was the waiting: polling long jobs, transcoding scene by scene, then joining it all in the right order.</p>
+        <dl><div><dt>What</dt><dd>AI-Powered Documentary Generator</dd></div><div><dt>With</dt><dd>Gemini, n8n, Google Cloud TTS, FFmpeg</dd></div></dl>
+      </div>
+      <div class="stage"></div>
+    </div>
+  </section>
+
+  <section class="scene kyc long" data-scene="kyc">
+    <div class="pin split flip">
+      <div class="stage"></div>
+      <div class="copy">
+        <h2>Prove who you are by talking</h2>
+        <p>Veritas AI walks people through identity checks in a live voice conversation. It asks, listens, and turns the answers into structured records in the backend.</p>
+        <dl><div><dt>What</dt><dd>Veritas AI, KYC verification</dd></div><div><dt>With</dt><dd>LLMs, Gnani AI, Supabase, FastAPI</dd></div></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene road long" data-scene="road">
+    <div class="pin sky">
+      <h2>Keep it between the lines</h2>
+      <div class="cols">
+        <p>Real-time lane detection for autonomous driving. Each frame is cleaned up, masked to the road ahead, and searched for lines with a Hough transform.</p>
+        <dl><div><dt>What</dt><dd>Lane Detection</dd></div><div><dt>With</dt><dd>Python, OpenCV</dd></div></dl>
+      </div>
+      <div class="stage"></div>
+    </div>
+  </section>
+
+  <section class="scene rows long" data-scene="rows">
+    <div class="pin sky">
+      <h2>Now every dot is a&nbsp;record</h2>
+      <div class="cols">
+        <p>I analysed more than 7,000 Netflix records, cut redundancy by 60%, and pulled out the genre and regional trends. Keep scrolling and the dots will sort themselves into a chart, just for show.</p>
+        <dl><div><dt>What</dt><dd>Netflix Data Analysis</dd></div><div><dt>With</dt><dd>Python, Pandas, Excel</dd></div></dl>
+      </div>
+      <div class="stage"></div>
+    </div>
+  </section>
+
+  <section id="tools" class="scene tools" data-scene="word">
+    <div class="stage" role="img" aria-label="Dots spelling the selected tool"></div>
+    <div class="toolbox">
+      <h2>What I carry</h2>
+      <div class="kit" id="kit">
+        <div><h3>Data</h3><p>Python, SQL, Pandas, NumPy, Power BI, Excel, Plotly, Seaborn, Matplotlib, Java, C++</p></div>
+        <div><h3>AI and automation</h3><p>LLMs, Voice agents, n8n, Gnani AI, Machine learning, Claude Code, Cursor, Gemini</p></div>
+        <div><h3>Systems</h3><p>AWS, GitHub, REST APIs, Networking, IT security, Sysadmin</p></div>
+      </div>
+      <form id="say"><label for="sayit">Or give the dots your own word</label><input id="sayit" maxlength="14" autocomplete="off" placeholder="Your company?"></form>
+    </div>
+  </section>
+
+  <section id="record" class="scene record" data-scene="coins">
+    <div class="stage"></div>
+    <div class="ledger">
+      <h2>On the record</h2>
+      <h3>Medals</h3>
+      <ul>
+        <li><b>Gold, Marketing Analytics</b><span>NPTEL</span></li>
+        <li><b>Silver and top 5%, Machine Learning</b><span>NPTEL</span></li>
+      </ul>
+      <h3>Education</h3>
+      <ul>
+        <li><b>B.Tech Computer Science, CGPA 8.78</b><span>VIT Bhopal, 2023 to 2027</span></li>
+        <li><b>Class 12: 91.4%. Class 10: 97%.</b><span>St. Francis School, Indirapuram</span></li>
+      </ul>
+      <h3>Certificates</h3>
+      <ul>
+        <li><b>Data Analyst Professional</b><span>Meta</span></li>
+        <li><b>IT Support Professional</b><span>Google</span></li>
+        <li><b>Bits and Bytes of Computer Networking</b><span>Google</span></li>
+        <li><b>Software Engineer</b><span>HackerRank</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="scene contact" data-scene="face2">
+    <div class="copy">
+      <h2>Where do you need&nbsp;me?</h2>
+      <p>I’m in Ghaziabad, India, and happy to show up wherever the work is.</p>
+      <div class="acts">
+        <a class="btn" href="mailto:siddhant.dhaka.official@gmail.com">Email me</a>
+        <button class="btn line" id="copy" type="button" data-copy="siddhant.dhaka.official@gmail.com"><span aria-live="polite">Copy address</span></button>
+      </div>
+      <ul class="links">
+        <li><a href="resume.html">Résumé</a></li>
+        <li><a href="https://www.linkedin.com/in/s1ddhant" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/siddhant-dhaka" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="tel:+919625716815">+91 96257 16815</a></li>
+      </ul>
+    </div>
+    <div class="stage"></div>
+  </section>
+</main>
+<script src="portrait.js"></script>
+<script src="main.js"></script>
+<script src="ask.js"></script>
+</body>
+</html>
